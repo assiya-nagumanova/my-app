@@ -36,9 +36,9 @@ export default function Login() {
 
   function handleSubmit(e) {
     e.preventDefault();
+    // submit sırasında tüm touched true yapılır
     setTouched({ email: true, password: true, accepted: true });
     if (!isFormValid) return;
-    
     navigate("/success");
   }
 
@@ -52,7 +52,9 @@ export default function Login() {
           type="email"
           placeholder="Emailinizi giriniz"
           value={email}
+          data-cy="email"
           onChange={(e) => setEmail(e.target.value)}
+          onBlur={() => setTouched((t) => ({ ...t, email: true }))}
         />
         {emailError && <div id="email-error" role="alert">{emailError}</div>}
       </FormGroup>
@@ -65,7 +67,9 @@ export default function Login() {
           type="password"
           placeholder="Şifrenizi giriniz"
           value={password}
+          data-cy="password"
           onChange={(e) => setPassword(e.target.value)}
+          onBlur={() => setTouched((t) => ({ ...t, password: true }))}
         />
         {passwordError && <div id="password-error" role="alert">{passwordError}</div>}
       </FormGroup>
@@ -75,14 +79,19 @@ export default function Login() {
           id="accepted"
           type="checkbox"
           checked={accepted}
-          onChange={(e) => setAccepted(e.target.checked)}
+          data-cy="accepted"
+          onChange={(e) => {
+            setAccepted(e.target.checked);
+            setTouched((t) => ({ ...t, accepted: true }));
+          }}
         />
         <Label for="accepted" check>
           Kabul Ediyorum
         </Label>
         {acceptedError && <div id="accepted-error" role="alert">{acceptedError}</div>}
       </FormGroup>
-      <Button type="submit" disabled={!isFormValid}>
+
+      <Button type="submit" data-cy="submit" disabled={!isFormValid}>
         Gönder
       </Button>
     </Form>

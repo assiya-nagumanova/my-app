@@ -1,7 +1,7 @@
 
 describe('Login form - E2E', () => {
   beforeEach(() => {
-    cy.visit('http://localhost:5174/'); 
+    cy.visit('http://localhost:5173/'); 
   });
 
   it('a) Başarılı form doldurulduğunda submit edebiliyorum ve success sayfası açılıyor', () => {
