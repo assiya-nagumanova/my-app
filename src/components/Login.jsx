@@ -38,7 +38,7 @@ export default function Login() {
     e.preventDefault();
     setTouched({ email: true, password: true, accepted: true });
     if (!isFormValid) return;
-    // Başarılı ise success sayfasına yönlendir
+    
     navigate("/success");
   }
 
@@ -82,7 +82,6 @@ export default function Login() {
         </Label>
         {acceptedError && <div id="accepted-error" role="alert">{acceptedError}</div>}
       </FormGroup>
-
       <Button type="submit" disabled={!isFormValid}>
         Gönder
       </Button>
